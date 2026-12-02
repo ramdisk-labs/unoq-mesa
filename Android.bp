@@ -1,0 +1,52 @@
+// Mesa freedreno (Adreno 702: GLES via gallium, Vulkan via Turnip), cross-built
+// with the NDK from external/mesa3d by build-mesa.sh in this repo.
+// The NDK build uses Mesa android stubs, so the gralloc backend is "cros"
+// (minigbm gralloc0 perform API): install gralloc.minigbm alongside.
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "unoq_mesa_defaults",
+    vendor: true,
+    compile_multilib: "64",
+    check_elf_files: false,
+    strip: { none: true },
+}
+
+cc_prebuilt_library_shared {
+    name: "libgallium_dri",
+    defaults: ["unoq_mesa_defaults"],
+    srcs: ["lib64/libgallium_dri.so"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libEGL_mesa",
+    defaults: ["unoq_mesa_defaults"],
+    relative_install_path: "egl",
+    srcs: ["lib64/egl/libEGL_mesa.so"],
+    required: ["libgallium_dri"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv1_CM_mesa",
+    defaults: ["unoq_mesa_defaults"],
+    relative_install_path: "egl",
+    srcs: ["lib64/egl/libGLESv1_CM_mesa.so"],
+    required: ["libgallium_dri"],
+}
+
+cc_prebuilt_library_shared {
+    name: "libGLESv2_mesa",
+    defaults: ["unoq_mesa_defaults"],
+    relative_install_path: "egl",
+    srcs: ["lib64/egl/libGLESv2_mesa.so"],
+    required: ["libgallium_dri"],
+}
+
+cc_prebuilt_library_shared {
+    name: "vulkan.freedreno",
+    defaults: ["unoq_mesa_defaults"],
+    relative_install_path: "hw",
+    srcs: ["lib64/hw/vulkan.freedreno.so"],
+}
